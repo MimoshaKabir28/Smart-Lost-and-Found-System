@@ -1,5 +1,64 @@
-```java
 import java.util.ArrayList;
+
+// Main class
+public class LostFoundApp {
+
+    public static void main(String[] args) {
+
+        // Creating students
+        Student owner = new Student(
+                "221-15-001", "Rahim", "01711111111");
+
+        Student finder = new Student(
+                "221-15-002", "Sadia", "01822222222");
+
+        // Creating security officer
+        SecurityOfficer officer = new SecurityOfficer("Karim");
+
+        // Creating lost items
+        LostItem lost1 = new LostItem(
+                "Black Wallet", "Library", owner, "10:30 AM");
+
+        LostItem lost2 = new LostItem(
+                "Blue Umbrella", "Cafeteria", owner, "1:15 PM");
+
+        // Creating found item
+        FoundItem found1 = new FoundItem(
+                "Black Wallet", "Library", finder, "Security Office");
+
+        // Storing all items in ArrayList
+        ArrayList<Item> items = new ArrayList<>();
+
+        items.add(lost1);
+        items.add(lost2);
+        items.add(found1);
+
+        // Display all reports
+        System.out.println("===== ALL REPORTS =====");
+
+        for (Item item : items) {
+            item.showInfo();
+        }
+
+        // Matching items
+        System.out.println("\n===== MATCHING =====");
+
+        officer.matchItems(lost2, found1); // No match
+        officer.matchItems(lost1, found1); // Match
+
+        // Returning item
+        System.out.println("\n===== RETURN ITEM =====");
+
+        officer.returnItem(lost1, found1, owner);
+
+        // Display final reports
+        System.out.println("\n===== FINAL REPORTS =====");
+
+        for (Item item : items) {
+            item.showInfo();
+        }
+    }
+}
 
 // Student class: stores basic student information
 class Student {
@@ -153,64 +212,3 @@ class SecurityOfficer {
         }
     }
 }
-
-// Main class
-public class LostFoundApp {
-
-    public static void main(String[] args) {
-
-        // Creating students
-        Student owner = new Student(
-                "221-15-001", "Rahim", "01711111111");
-
-        Student finder = new Student(
-                "221-15-002", "Sadia", "01822222222");
-
-        // Creating security officer
-        SecurityOfficer officer = new SecurityOfficer("Karim");
-
-        // Creating lost items
-        LostItem lost1 = new LostItem(
-                "Black Wallet", "Library", owner, "10:30 AM");
-
-        LostItem lost2 = new LostItem(
-                "Blue Umbrella", "Cafeteria", owner, "1:15 PM");
-
-        // Creating found item
-        FoundItem found1 = new FoundItem(
-                "Black Wallet", "Library", finder, "Security Office");
-
-        // Storing all items in ArrayList
-        ArrayList<Item> items = new ArrayList<>();
-
-        items.add(lost1);
-        items.add(lost2);
-        items.add(found1);
-
-        // Display all reports
-        System.out.println("===== ALL REPORTS =====");
-
-        for (Item item : items) {
-            item.showInfo();
-        }
-
-        // Matching items
-        System.out.println("\n===== MATCHING =====");
-
-        officer.matchItems(lost2, found1); // No match
-        officer.matchItems(lost1, found1); // Match
-
-        // Returning item
-        System.out.println("\n===== RETURN ITEM =====");
-
-        officer.returnItem(lost1, found1, owner);
-
-        // Display final reports
-        System.out.println("\n===== FINAL REPORTS =====");
-
-        for (Item item : items) {
-            item.showInfo();
-        }
-    }
-}
-```
